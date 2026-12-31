@@ -1,0 +1,32 @@
+"""Run with Python 3.9+ from any directory. No network or external packages."""
+import json
+from pathlib import Path
+from datetime import time
+root = Path(__file__).resolve().parent
+data = json.loads((root/'manifest.json').read_text(encoding='utf8'))
+ids = set(data['group']['members'])
+assert ids == {'tomori','anon','rana','soyo','taki'}
+assert len(data['bots']) == len(data['group']['members']) == len(ids)
+assert {b['id'] for b in data['bots']} == ids
+for file in data['shared'] + ['AGENT.md','README.md','TESTS.md']:
+    assert (root/file).stat().st_size
+groups = ['Sat','Sun']
+dms, keys = [], set()
+for b in data['bots']:
+    assert set(b['calls']) == ids - {b['id']}
+    assert b['description'] in (root/b['persona']).read_text(encoding='utf8')
+    r = b['routine']
+    assert (root/r['prompt']).is_file()
+    assert time(9) <= time.fromisoformat(r['local_time']) < time(23)
+    keys.add(r['key'])
+    groups.append(r['group_days'])
+    dms.append(r['dm_day'])
+    assert r['dm_day'] not in (r['group_days'], {'anon':'Sat','rana':'Sun'}.get(b['id']))
+assert len(keys) == len(set(dms)) == 5
+assert set(groups) == set('Mon Tue Wed Thu Fri Sat Sun'.split()) >= set(dms)
+print('OK: 5 profiles, 20 directed names, 7 group slots, 5 DM slots')
+event = data['events']
+assert event['key'] not in keys and (root/event['prompt']).is_file()
+assert event['times'] == ['09:15','15:15']
+assert max(event['times']) < min(b['routine']['local_time'] for b in data['bots'])
+print('OK: event routine precedes ordinary group slots')
