@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.1.1",
   "timezone": "Asia/Hong_Kong",
   "group": {
     "name": "MyGO!!!!!｜練習後",
@@ -34,7 +34,8 @@
         "group_days": "Mon",
         "dm_day": "Thu",
         "prompt": "ROUTINES.md"
-      }
+      },
+      "avatar": "avatars/tomori.webp"
     },
     {
       "id": "anon",
@@ -54,7 +55,8 @@
         "group_days": "Tue",
         "dm_day": "Sun",
         "prompt": "ROUTINES.md"
-      }
+      },
+      "avatar": "avatars/anon.webp"
     },
     {
       "id": "rana",
@@ -74,7 +76,8 @@
         "group_days": "Wed",
         "dm_day": "Mon",
         "prompt": "ROUTINES.md"
-      }
+      },
+      "avatar": "avatars/rana.webp"
     },
     {
       "id": "soyo",
@@ -94,7 +97,8 @@
         "group_days": "Thu",
         "dm_day": "Sat",
         "prompt": "ROUTINES.md"
-      }
+      },
+      "avatar": "avatars/soyo.webp"
     },
     {
       "id": "taki",
@@ -114,7 +118,8 @@
         "group_days": "Fri",
         "dm_day": "Wed",
         "prompt": "ROUTINES.md"
-      }
+      },
+      "avatar": "avatars/taki.webp"
     }
   ],
   "events": {

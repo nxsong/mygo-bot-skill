@@ -30,3 +30,10 @@ assert event['key'] not in keys and (root/event['prompt']).is_file()
 assert event['times'] == ['09:15','15:15']
 assert max(event['times']) < min(b['routine']['local_time'] for b in data['bots'])
 print('OK: event routine precedes ordinary group slots')
+for bot in data['bots']:
+    assert bot['avatar'] == f"avatars/{bot['id']}.webp"
+    raw = (root/bot['avatar']).read_bytes()
+    assert raw[:4] == b'RIFF' and raw[8:12] == b'WEBP'
+    assert int.from_bytes(raw[4:8], 'little') + 8 == len(raw)
+    assert bot['avatar'] in (root/'README.md').read_text(encoding='utf8')
+print('OK: 5 WebP avatars and README references')

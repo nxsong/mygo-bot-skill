@@ -1,6 +1,6 @@
 # MyGO!!!!! ｜練習後
 
-给 Grok Bot 的中文同人角色包 · v1.1.0 · 包含《It's MyGO!!!!!》全季剧透
+给 Grok Bot 的中文同人角色包 · v1.1.1 · 包含《It's MyGO!!!!!》全季剧透
 
 > **愛音**　说好拍一张正常的合照，怎么只有我看镜头啊？  
 > **そよ**　你说的是「看我这里」。  
@@ -12,6 +12,12 @@
 
 启用后每天香港时间 09:15 和 15:15 检查官网。新官宣、前夜和演出当天可触发角色群聊，同日优先聊演出。说「只聊演出当天」即可精简。详见 [来源、去重与离线示例](EVENTS.md)。由 Grok Bot 执行，GitHub 仓库自身不运行定时任务。
 
+## 成员头像
+
+新建角色默认使用下表中的 WebP 原图。要给已安装的五人换头像，可以单独发送以下指令。
+
+> 请从 https://github.com/nxsong/mygo-bot-skill 读取最新版 AGENT.md 和 manifest.json，仅同步现有五名成员的头像，保留其他设置、记忆和例程。逐个报告结果。
+
 ## 开始
 
 下载仓库 ZIP 发给负责配置的 Grok Bot，附上这段话。若它有仓库读取权限，也可直接提供仓库链接。
@@ -20,13 +26,13 @@
 
 只想手动聊就把「开启」那句换成「不建主动例程，关闭演出联动」。已有爱音时可指定「复用我选中的千早愛音，只邀请入群，保留原私聊设置」。只想试一个角色则复制对应 characters 文件和 CHAT.md 到其指令区。
 
-| 成员 | 声音 | 默认主动群聊日 | 默认主动私聊日 |
-|---|---|---|---|
-| [高松燈](characters/tomori.md) | 把小事讲得很认真 | 周一 | 周四 |
-| [千早愛音](characters/anon.md) | 兴冲冲地分享，偶尔自己拆台 | 周二 | 周日 |
-| [要楽奈](characters/rana.md) | 听到了才接话 | 周三 | 周一 |
-| [長崎そよ](characters/soyo.md) | 看穿以后留一点余地 | 周四 | 周六 |
-| [椎名立希](characters/taki.md) | 直接指出真正有用的细节 | 周五 | 周三 |
+| 头像 | 成员 | 声音 | 默认主动群聊日 | 默认主动私聊日 |
+|---|---|---|---|---|
+| <img src="avatars/tomori.webp" width="84" alt="流星"> | [高松燈](characters/tomori.md) | 把小事讲得很认真 | 周一 | 周四 |
+| <img src="avatars/anon.webp" width="84" alt="粉色花朵"> | [千早愛音](characters/anon.md) | 兴冲冲地分享，偶尔自己拆台 | 周二 | 周日 |
+| <img src="avatars/rana.webp" width="84" alt="灰色人形"> | [要楽奈](characters/rana.md) | 听到了才接话 | 周三 | 周一 |
+| <img src="avatars/soyo.webp" width="84" alt="香薰精油"> | [長崎そよ](characters/soyo.md) | 看穿以后留一点余地 | 周四 | 周六 |
+| <img src="avatars/taki.webp" width="84" alt="熊猫"> | [椎名立希](characters/taki.md) | 直接指出真正有用的细节 | 周五 | 周三 |
 
 周末群聊由爱音、乐奈分别发起。以上都是可跳过的机会。调节见 [主动消息](ROUTINES.md)。读完 [试聊表](TESTS.md) 可检查有没有串角色。
 
