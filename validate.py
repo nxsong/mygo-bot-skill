@@ -8,7 +8,7 @@ ids = set(data['group']['members'])
 assert ids == {'tomori','anon','rana','soyo','taki'}
 assert len(data['bots']) == len(data['group']['members']) == len(ids)
 assert {b['id'] for b in data['bots']} == ids
-for file in data['shared'] + ['AGENT.md','README.md','TESTS.md']:
+for file in data['shared'] + ['AGENT.md','README.md','TESTS.md','SOURCES.md']:
     assert (root/file).stat().st_size
 groups = ['Sat','Sun']
 dms, keys = [], set()
@@ -40,3 +40,11 @@ for bot in data['bots']:
     assert int.from_bytes(raw[4:8], 'little') + 8 == len(raw)
     assert bot['avatar'] in (root/'README.md').read_text(encoding='utf8')
 print('OK: 5 WebP avatars and README references')
+for b in data['bots']:
+    card = (root/b['persona']).read_text(encoding='utf8')
+    assert card.startswith('# ' + b['name'] + '\n')
+    links = card.split('## 会把话交给谁')[1].split('## 手机另一边')[0]
+    assert links.count('\n- ') == 4
+    for nickname in b['calls'].values():
+        assert nickname.split('／')[0] in links
+print('OK: all directed relationships covered')
