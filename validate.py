@@ -20,11 +20,14 @@ for b in data['bots']:
     assert time(9) <= time.fromisoformat(r['local_time']) < time(23)
     keys.add(r['key'])
     groups.append(r['group_days'])
-    dms.append(r['dm_day'])
-    assert r['dm_day'] not in (r['group_days'], {'anon':'Sat','rana':'Sun'}.get(b['id']))
+    assert 'dm_day' not in r and r['dm_frequency'] == 'daily'
+    assert r['dm_daily_limit'] == 1
+    dm = time.fromisoformat(r['dm_local_time'])
+    assert time(9) <= dm < time(23) and dm != time.fromisoformat(r['local_time'])
+    dms.append(dm)
 assert len(keys) == len(set(dms)) == 5
-assert set(groups) == set('Mon Tue Wed Thu Fri Sat Sun'.split()) >= set(dms)
-print('OK: 5 profiles, 20 directed names, 7 group slots, 5 DM slots')
+assert set(groups) == set('Mon Tue Wed Thu Fri Sat Sun'.split())
+print('OK: 5 profiles, 20 directed names, 7 group slots, 5 daily DM slots')
 event = data['events']
 assert event['key'] not in keys and (root/event['prompt']).is_file()
 assert event['times'] == ['09:15','15:15']

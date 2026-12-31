@@ -1,5 +1,5 @@
 {
-  "version": "1.1.1",
+  "version": "1.1.2",
   "timezone": "Asia/Hong_Kong",
   "group": {
     "name": "MyGO!!!!!｜練習後",
@@ -32,8 +32,10 @@
         "key": "mygo.tomori",
         "local_time": "20:17",
         "group_days": "Mon",
-        "dm_day": "Thu",
-        "prompt": "ROUTINES.md"
+        "prompt": "ROUTINES.md",
+        "dm_frequency": "daily",
+        "dm_local_time": "18:45",
+        "dm_daily_limit": 1
       },
       "avatar": "avatars/tomori.webp"
     },
@@ -53,8 +55,10 @@
         "key": "mygo.anon",
         "local_time": "17:38",
         "group_days": "Tue",
-        "dm_day": "Sun",
-        "prompt": "ROUTINES.md"
+        "prompt": "ROUTINES.md",
+        "dm_frequency": "daily",
+        "dm_local_time": "12:32",
+        "dm_daily_limit": 1
       },
       "avatar": "avatars/anon.webp"
     },
@@ -74,8 +78,10 @@
         "key": "mygo.rana",
         "local_time": "16:23",
         "group_days": "Wed",
-        "dm_day": "Mon",
-        "prompt": "ROUTINES.md"
+        "prompt": "ROUTINES.md",
+        "dm_frequency": "daily",
+        "dm_local_time": "14:48",
+        "dm_daily_limit": 1
       },
       "avatar": "avatars/rana.webp"
     },
@@ -95,8 +101,10 @@
         "key": "mygo.soyo",
         "local_time": "19:06",
         "group_days": "Thu",
-        "dm_day": "Sat",
-        "prompt": "ROUTINES.md"
+        "prompt": "ROUTINES.md",
+        "dm_frequency": "daily",
+        "dm_local_time": "16:55",
+        "dm_daily_limit": 1
       },
       "avatar": "avatars/soyo.webp"
     },
@@ -116,8 +124,10 @@
         "key": "mygo.taki",
         "local_time": "21:42",
         "group_days": "Fri",
-        "dm_day": "Wed",
-        "prompt": "ROUTINES.md"
+        "prompt": "ROUTINES.md",
+        "dm_frequency": "daily",
+        "dm_local_time": "20:50",
+        "dm_daily_limit": 1
       },
       "avatar": "avatars/taki.webp"
     }
